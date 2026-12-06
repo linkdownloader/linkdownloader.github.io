@@ -16,7 +16,7 @@ if (-not (Test-Server)) {
     }
     if (-not (Test-Server)) {
         Add-Type -AssemblyName PresentationFramework
-        [System.Windows.MessageBox]::Show("Link Downloader couldn't start.`n`nMake sure Python and yt-dlp are installed: run Setup.bat again.", 'Link Downloader') | Out-Null
+        [System.Windows.MessageBox]::Show("Link Downloader couldn't start.`n`nMake sure Python and yt-dlp are installed: right-click Install.ps1 > Run with PowerShell again.", 'Link Downloader') | Out-Null
         exit 1
     }
 }

@@ -10,7 +10,6 @@ APP = os.path.join(ROOT, 'app')
 DOCS = os.path.join(ROOT, 'docs')
 
 WINDOWS = [
-    ('windows/Setup.bat', 0o644),
     ('windows/Install.ps1', 0o644),
     ('windows/Launch.ps1', 0o644),
     ('windows/Uninstall.ps1', 0o644),

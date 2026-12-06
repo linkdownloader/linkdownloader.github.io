@@ -14,10 +14,10 @@ Website: **https://linkdownloader.github.io**
 
 ### Windows 10 and 11
 1. Download [`LinkDownloader-Windows.zip`](docs/LinkDownloader-Windows.zip), right-click it and choose **Extract All**.
-2. Double-click **Setup.bat**. If Python, yt-dlp or FFmpeg are missing, it asks before installing them with winget.
+2. **Right-click** `Install.ps1` → **Run with PowerShell**. If Python, yt-dlp or FFmpeg are missing, it asks before installing them with winget.
 3. Open **Link Downloader** from your Desktop or Start Menu.
 
-If Windows shows *"Windows protected your PC"*, choose **More info → Run anyway**.
+There is no `.bat` or `.exe` on purpose: Windows Smart App Control blocks unsigned ones downloaded from the internet, but allows a PowerShell script you start yourself.
 
 ### macOS 11 and newer
 1. Download [`LinkDownloader-Mac.zip`](docs/LinkDownloader-Mac.zip) and unzip it.
@@ -32,7 +32,7 @@ Files are saved to `Downloads/LinkDownloader`.
 | --- | --- |
 | `app/common/linkdl.py` | Local server on `127.0.0.1:8765` that runs yt-dlp and reports progress (Python, both systems) |
 | `app/common/index.html` | The app's window |
-| `app/windows/` | `Setup.bat`, `Install.ps1`, `Launch.ps1` (opens the window in Edge app mode), `Uninstall.ps1` |
+| `app/windows/` | `Install.ps1`, `Launch.ps1` (opens the window in Edge app mode), `Uninstall.ps1` |
 | `app/mac/` | `Install.command` (builds `Link Downloader.app`), `Uninstall.command` |
 | `docs/` | The website (GitHub Pages) and the two zips |
 | `build.py` | Rebuilds the zips: `python build.py` |

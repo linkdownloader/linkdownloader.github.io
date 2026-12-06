@@ -6,7 +6,8 @@ as a video (MP4) or audio (MP3). Everything runs on your own PC.
 
 SETUP
 1. Extract this zip to any folder.
-2. Double-click Setup.bat.
+2. RIGHT-CLICK Install.ps1 and choose "Run with PowerShell".
+   (Not a double-click: that only opens it in Notepad.)
    It installs the app for your user account and adds "Link Downloader"
    to your Desktop and Start Menu. If Python, yt-dlp or FFmpeg are missing,
    it asks before installing them with winget (Windows' official installer).

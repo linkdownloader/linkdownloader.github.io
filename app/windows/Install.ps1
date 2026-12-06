@@ -3,10 +3,16 @@
 #   - adds Desktop and Start Menu shortcuts
 # Needs: Python with the yt-dlp package, and FFmpeg (offers to install them with winget if missing).
 
+#
+# To install: right-click Install.ps1 and choose "Run with PowerShell".
+
 $ErrorActionPreference = 'Stop'
 $Src  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Dest = Join-Path $env:LOCALAPPDATA 'LinkDownloader'
+Write-Host 'Setting up Link Downloader...'
 New-Item -ItemType Directory -Force -Path $Dest | Out-Null
+# Files from the internet carry a "downloaded" mark; clear it on this folder only.
+Get-ChildItem -LiteralPath $Src -File | Unblock-File -ErrorAction SilentlyContinue
 
 # Stop a running copy (older versions used server.ps1) so its files can be replaced
 Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='python.exe' OR Name='pythonw.exe'" |
@@ -55,7 +61,7 @@ if ($missing.Count -gt 0) {
     $missing | ForEach-Object { Write-Host "  - $_" }
     $winget = Get-Command winget -ErrorAction SilentlyContinue
     if (-not $winget) {
-        Write-Host 'winget (App Installer) was not found. Install "App Installer" from the Microsoft Store, then run Setup again.' -ForegroundColor Red
+        Write-Host 'winget (App Installer) was not found. Install "App Installer" from the Microsoft Store, then run Install.ps1 again.' -ForegroundColor Red
     } elseif ((Read-Host 'Install them now with winget, Windows'' official installer? (Y/N)') -match '^[Yy]') {
         $wg = @('-e', '--silent', '--scope', 'user', '--accept-source-agreements', '--accept-package-agreements')
         if (-not $py)   { winget install --id Python.Python.3.13 @wg; $py = Get-Py }
@@ -71,5 +77,6 @@ if ($py -and $ytOk -and $ffOk) {
     Write-Host 'All set. Open "Link Downloader" from your Desktop or Start Menu.' -ForegroundColor Green
 } else {
     Write-Host ''
-    Write-Host 'Some tools are still missing, so downloads will not work yet. Run Setup again to retry.' -ForegroundColor Yellow
+    Write-Host 'Some tools are still missing, so downloads will not work yet. Run Install.ps1 again to retry.' -ForegroundColor Yellow
 }
+if ($Host.Name -eq 'ConsoleHost') { Write-Host ''; Read-Host 'Press Enter to close this window' | Out-Null }
