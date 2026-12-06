@@ -247,8 +247,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   // On GitHub Pages (user.github.io/repo), link to the source repository.
   const gh = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
   if (gh) {
-    const repo = location.pathname.split('/').filter(Boolean)[0];
-    const href = 'https://github.com/' + gh[1] + (repo ? '/' + repo : '');
+    const repo = location.pathname.split('/').filter(Boolean)[0] || (gh[1] + '.github.io');
+    const href = 'https://github.com/' + gh[1] + '/' + repo;
     document.querySelectorAll('.src').forEach(a => { a.href = href; a.hidden = false; });
   }
   const embedded = Object.keys(FILES).length > 0;   // claude.ai build: zip is made in the browser
