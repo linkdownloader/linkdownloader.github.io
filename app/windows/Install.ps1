@@ -1,14 +1,20 @@
 # Installs Link Downloader for the current user:
 #   - copies the app to %LOCALAPPDATA%\LinkDownloader
 #   - adds Desktop and Start Menu shortcuts
-# Needs: Python with the yt-dlp package, and ffmpeg (install commands are shown if missing).
+# Needs: Python with the yt-dlp package, and FFmpeg (offers to install them with winget if missing).
 
 $ErrorActionPreference = 'Stop'
 $Src  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Dest = Join-Path $env:LOCALAPPDATA 'LinkDownloader'
 New-Item -ItemType Directory -Force -Path $Dest | Out-Null
 
-foreach ($f in 'server.ps1', 'index.html', 'Launch.ps1', 'Uninstall.ps1', 'app.ico') {
+# Stop a running copy (older versions used server.ps1) so its files can be replaced
+Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='python.exe' OR Name='pythonw.exe'" |
+    Where-Object { $_.CommandLine -match 'LinkDownloader\\(server\.ps1|linkdl\.py)' } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+Remove-Item -LiteralPath (Join-Path $Dest 'server.ps1') -ErrorAction SilentlyContinue
+
+foreach ($f in 'linkdl.py', 'index.html', 'Launch.ps1', 'Uninstall.ps1', 'app.ico', 'icon.png') {
     Copy-Item -LiteralPath (Join-Path $Src $f) -Destination $Dest -Force
 }
 

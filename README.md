@@ -1,48 +1,54 @@
 # Link Downloader
 
-A free Windows app that saves videos and music from **YouTube, Instagram, TikTok, Facebook and Pinterest**. Paste a link, choose **Video (MP4)** or **Audio (MP3)**, press Download.
+A free app for **Windows and Mac** that saves videos and music from **YouTube, Instagram, TikTok, Facebook and Pinterest**. Paste a link, choose **Video (MP4)** or **Audio (MP3)**, press Download.
 
-- No ads, no account, no website in the middle: everything runs on your own PC
+Website: **https://linkdownloader.github.io**
+
+- No ads, no account, no server in the middle: everything runs on your own computer
+- Paste links in the app, or in the paste box on the website while the app is open
 - Live progress with percentage, speed and time left
 - Works with long videos and past live streams
 - One-click **Update downloader** when a site changes
 - Open source (MIT license) and made of plain-text scripts you can read
 
-## Download
+## Install
 
-Get **LinkDownloader.zip** from the website (the GitHub Pages link for this repository), or from [`docs/LinkDownloader.zip`](docs/LinkDownloader.zip).
+### Windows 10 and 11
+1. Download [`LinkDownloader-Windows.zip`](docs/LinkDownloader-Windows.zip), right-click it and choose **Extract All**.
+2. Double-click **Setup.bat**. If Python, yt-dlp or FFmpeg are missing, it asks before installing them with winget.
+3. Open **Link Downloader** from your Desktop or Start Menu.
 
-## Install (Windows 10 and 11)
+If Windows shows *"Windows protected your PC"*, choose **More info → Run anyway**.
 
-1. Right-click `LinkDownloader.zip` and choose **Extract All**.
-2. Double-click **Setup.bat**.
-   It installs the app for your Windows account and adds **Link Downloader** to your Desktop and Start Menu.
-   If Python, yt-dlp or FFmpeg are missing, it asks before installing them with winget, Windows' official installer.
-3. Open **Link Downloader** from your Desktop.
+### macOS 11 and newer
+1. Download [`LinkDownloader-Mac.zip`](docs/LinkDownloader-Mac.zip) and unzip it.
+2. **Right-click** `Install.command` → **Open** → **Open**. If Python, yt-dlp or FFmpeg are missing, it asks before installing them with [Homebrew](https://brew.sh).
+3. Open **Link Downloader** from `~/Applications` (right-click → Open the first time).
 
-If Windows shows *"Windows protected your PC"*, choose **More info → Run anyway**. The app is free and has no paid code-signing certificate.
-
-Files are saved to `Downloads\LinkDownloader`.
+Files are saved to `Downloads/LinkDownloader`.
 
 ## How it works
 
-| File | What it does |
+| Path | What it is |
 | --- | --- |
-| `app/Setup.bat` | Runs the installer |
-| `app/Install.ps1` | Copies the app to `%LOCALAPPDATA%\LinkDownloader`, adds shortcuts, offers to install missing tools |
-| `app/Launch.ps1` | Starts the app and opens its window (Microsoft Edge app mode) |
-| `app/server.ps1` | Small local server on `localhost:8765` that runs yt-dlp and reports progress |
-| `app/index.html` | The app's window |
-| `app/Uninstall.ps1` | Removes the app and shortcuts; keeps your downloads |
+| `app/common/linkdl.py` | Local server on `127.0.0.1:8765` that runs yt-dlp and reports progress (Python, both systems) |
+| `app/common/index.html` | The app's window |
+| `app/windows/` | `Setup.bat`, `Install.ps1`, `Launch.ps1` (opens the window in Edge app mode), `Uninstall.ps1` |
+| `app/mac/` | `Install.command` (builds `Link Downloader.app`), `Uninstall.command` |
+| `docs/` | The website (GitHub Pages) and the two zips |
+| `build.py` | Rebuilds the zips: `python build.py` |
 
-yt-dlp runs through Python rather than as `yt-dlp.exe`, because Windows Smart App Control blocks the unsigned exe. The local server only answers requests from the app's own window.
+The server answers only its own window and the official website (`https://linkdownloader.github.io`, via CORS with a required `X-LinkDL` header). On Windows, yt-dlp runs through Python rather than as `yt-dlp.exe`, because Smart App Control blocks the unsigned exe.
 
 ## Uninstall
 
-Open `%LOCALAPPDATA%\LinkDownloader`, right-click **Uninstall.ps1** and choose **Run with PowerShell**.
+- Windows: open `%LOCALAPPDATA%\LinkDownloader`, right-click **Uninstall.ps1** → **Run with PowerShell**.
+- Mac: right-click **Uninstall.command** → **Open**.
+
+Your downloads are kept.
 
 ## Please use it responsibly
 
 Download only videos you made or have permission to save, and respect each site's terms and creators' copyright. Private posts cannot be downloaded.
 
-Link Downloader is an independent project and is not affiliated with YouTube, Google, Meta, Instagram, Facebook, TikTok or Pinterest. It is powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.org/).
+Link Downloader is an independent project and is not affiliated with YouTube, Google, Meta, Instagram, Facebook, TikTok, Pinterest or Apple. It is powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.org/).

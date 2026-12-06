@@ -16,6 +16,8 @@ USING IT
 - Paste a link, choose Video (MP4) or Audio only (MP3), press Download.
 - Files are saved in Downloads\LinkDownloader.
 - If a site stops working, press "Update downloader" in the app.
+- While the app is open you can also paste links on the website,
+  https://linkdownloader.github.io, and they download through the app.
 
 REMOVING IT
 Run Uninstall.ps1 from %LOCALAPPDATA%\LinkDownloader (right-click >
