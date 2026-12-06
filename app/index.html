@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Downloader</title>
+<link rel="icon" href="/app.ico">
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --field:#11141a; --text:#e8eaf0; --muted:#8b92a3;
+          --accent:#4f8cff; --ok:#3ecf8e; --err:#ff6b6b; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI", system-ui, sans-serif;
+         display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:10px; padding:14px 20px; border-bottom:1px solid var(--line); }
+  header img { width:26px; height:26px; }
+  header h1 { margin:0; font-size:17px; font-weight:600; flex:1; }
+  .ghost { background:none; border:1px solid var(--line); color:var(--muted); padding:6px 10px; border-radius:8px;
+           font-size:12px; cursor:pointer; }
+  .ghost:hover { color:var(--text); border-color:#3a4150; }
+  main { flex:1; overflow:auto; padding:20px; }
+  .row { display:flex; gap:8px; }
+  input[type=url] { flex:1; min-width:0; padding:12px 14px; border-radius:10px; border:1px solid var(--line);
+                    background:var(--field); color:var(--text); font-size:15px; }
+  input[type=url]:focus { outline:2px solid var(--accent); border-color:transparent; }
+  .primary { padding:12px 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-weight:600;
+             cursor:pointer; font-size:15px; }
+  .primary:disabled { opacity:.55; cursor:wait; }
+  .modes { display:flex; gap:16px; margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .modes label { cursor:pointer; }
+  .hint { color:var(--muted); font-size:12px; margin-top:6px; }
+  #err { color:var(--err); font-size:14px; margin-top:12px; min-height:0; }
+  h2 { font-size:13px; font-weight:600; color:var(--muted); margin:24px 0 8px; }
+  .item { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--card); margin-bottom:8px; }
+  .title { font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stage { color:var(--muted); font-size:12px; margin:2px 0 8px; }
+  .track { height:8px; background:#252a35; border-radius:4px; overflow:hidden; }
+  .fill { height:100%; width:0; background:var(--accent); border-radius:4px; transition:width .4s ease; }
+  .fill.busy { width:100% !important; opacity:.5; animation:pulse 1.2s ease-in-out infinite; }
+  .fill.ok { background:var(--ok); } .fill.bad { background:var(--err); width:100% !important; }
+  @keyframes pulse { 50% { opacity:.2; } }
+  .info { display:flex; justify-content:space-between; gap:10px; margin-top:6px; font-size:12px; color:var(--muted); }
+  .info b { color:var(--text); font-weight:600; }
+  .acts { display:flex; gap:6px; margin-top:10px; }
+  .acts button { background:#232835; border:1px solid var(--line); color:var(--text); padding:6px 12px;
+                 border-radius:8px; font-size:13px; cursor:pointer; }
+  .acts button:hover { border-color:var(--accent); }
+  .empty { color:var(--muted); font-size:13px; border:1px dashed var(--line); border-radius:10px; padding:18px; text-align:center; }
+  footer { padding:10px 20px; border-top:1px solid var(--line); color:var(--muted); font-size:12px;
+           display:flex; justify-content:space-between; gap:10px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="/app.ico" alt="">
+  <h1>Link Downloader</h1>
+  <button class="ghost" id="folder">Open folder</button>
+  <button class="ghost" id="update">Update downloader</button>
+</header>
+<main>
+  <form id="f">
+    <div class="row">
+      <input id="url" type="url" placeholder="Paste a YouTube, Instagram, TikTok, Facebook or Pinterest link" required autofocus>
+      <button class="primary" id="go" type="submit">Download</button>
+    </div>
+    <div class="modes">
+      <label><input type="radio" name="mode" value="video" checked> Video (MP4)</label>
+      <label><input type="radio" name="mode" value="audio"> Audio only (MP3)</label>
+    </div>
+    <div class="hint">Tip: press Ctrl+V anywhere in this window to paste a link.</div>
+    <div id="err"></div>
+  </form>
+  <h2>Downloads</h2>
+  <div id="list"><div class="empty">Your downloads will show up here.</div></div>
+</main>
+<footer><span id="where">Saved to Downloads\LinkDownloader</span><span id="ver"></span></footer>
+<script>
+const $ = id => document.getElementById(id);
+const api = (path, opts = {}) => fetch(path, { ...opts, headers: { 'X-LinkDL': '1', 'Content-Type': 'application/json' } });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+setInterval(() => api('/ping').catch(() => {}), 10000);   // keeps the app running while this window is open
+api('/info').then(r => r.json()).then(i => {
+  $('ver').textContent = i.version ? 'yt-dlp ' + i.version : '';
+  if (i.folder) $('where').textContent = 'Saved to ' + i.folder;
+}).catch(() => {});
+
+document.addEventListener('paste', e => {
+  if (document.activeElement === $('url')) return;
+  const t = (e.clipboardData || window.clipboardData).getData('text');
+  if (t) { $('url').value = t.trim(); $('url').focus(); }
+});
+
+function addCard(mode) {
+  const list = $('list');
+  if (list.querySelector('.empty')) list.innerHTML = '';
+  const el = document.createElement('div');
+  el.className = 'item';
+  el.innerHTML = `<div class="title">Getting video info…</div><div class="stage">${mode === 'audio' ? 'Audio (MP3)' : 'Video (MP4)'} · Starting…</div>
+    <div class="track"><div class="fill busy"></div></div><div class="info"><span><b>Starting…</b></span><span></span></div>`;
+  list.prepend(el);
+  return el;
+}
+
+function render(el, s, mode) {
+  const q = sel => el.querySelector(sel);
+  if (s.title) q('.title').textContent = s.title;
+  const kind = mode === 'audio' ? 'Audio (MP3)' : 'Video (MP4)';
+  const merging = /Joining|Converting/.test(s.stage || '');
+  q('.stage').textContent = kind + ' · ' + (s.stage || '');
+  const fill = q('.fill'), [left, right] = el.querySelectorAll('.info span');
+  if (s.state === 'done') {
+    fill.className = 'fill ok'; fill.style.width = '100%';
+    left.innerHTML = '<b>Done</b>'; right.textContent = s.file || '';
+  } else if (s.percent == null || merging) {
+    fill.className = 'fill busy';
+    left.innerHTML = merging ? '<b>Almost done…</b>' : '<b>Starting…</b>'; right.textContent = '';
+  } else {
+    fill.className = 'fill'; fill.style.width = s.percent + '%';
+    const size = s.downloaded ? ' · ' + s.downloaded + (s.total ? ' of ' + s.total : '') : '';
+    left.innerHTML = '<b>' + s.percent.toFixed(1) + '%</b>' + esc(size);
+    right.textContent = [s.speed, s.eta ? s.eta + ' left' : ''].filter(Boolean).join(' · ');
+  }
+}
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('err').textContent = '';
+  const url = $('url').value.trim(), mode = $('f').mode.value;
+  let r, data;
+  try {
+    r = await api('/download', { method: 'POST', body: JSON.stringify({ url, mode }) });
+    data = await r.json();
+  } catch { $('err').textContent = "The app isn't responding. Close this window and open Link Downloader again."; return; }
+  if (!r.ok) { $('err').textContent = data.error || 'Download failed.'; return; }
+  $('url').value = '';
+  const el = addCard(mode);
+  let s;
+  while (true) {
+    await sleep(1000);
+    try { s = await (await api('/progress?id=' + data.id)).json(); } catch { continue; }
+    render(el, s, mode);
+    if (s.state !== 'running') break;
+  }
+  if (s.state === 'error') {
+    el.querySelector('.fill').className = 'fill bad';
+    el.querySelector('.stage').textContent = 'Failed';
+    const [left, right] = el.querySelectorAll('.info span');
+    left.innerHTML = '<b style="color:var(--err)">' + esc(s.error || 'Download failed.') + '</b>'; right.textContent = '';
+    return;
+  }
+  const acts = document.createElement('div');
+  acts.className = 'acts';
+  acts.innerHTML = '<button data-a="open">Play</button><button data-a="reveal">Show in folder</button>';
+  acts.addEventListener('click', ev => {
+    const a = ev.target.dataset.a;
+    if (a) api('/' + a + '?name=' + encodeURIComponent(s.file));
+  });
+  el.appendChild(acts);
+});
+
+$('folder').addEventListener('click', () => api('/open-folder'));
+$('update').addEventListener('click', async () => {
+  const b = $('update'); b.disabled = true; b.textContent = 'Updating…';
+  try {
+    const r = await api('/update', { method: 'POST' }); const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    $('ver').textContent = 'yt-dlp ' + d.version; b.textContent = 'Up to date';
+  } catch (e) { b.textContent = 'Update failed'; }
+  setTimeout(() => { b.textContent = 'Update downloader'; b.disabled = false; }, 4000);
+});
+</script>
+</body>
+</html>

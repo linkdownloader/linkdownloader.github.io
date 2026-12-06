@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Downloader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion: a confident little product site, calm and trustworthy
+   IDEA the app itself: a dark window where pasted links turn into files
+   PICTURE the real app window, drawn large, three downloads mid-flight
+   COLOUR night ground #0b0d12, app blue #4f8cff, done green #3ecf8e, white ink
+   TYPE Inter Tight 800 display + Inter text
+   LAYOUT laptop: title+download left, app window right, bleeding off; phone: title, window, button */
+:root{color-scheme:dark;--bg:#0b0d12;--bg2:#11141b;--card:#171b23;--line:#262c38;--ink:#eef1f6;--muted:#9aa2b3;--blue:#4f8cff;--blue2:#7aa8ff;--green:#3ecf8e;--amber:#ffb547}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue2)}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;font-family:"Inter Tight",sans-serif;font-size:18px;flex:1}
+.brand svg{width:28px;height:28px}
+nav .links{display:flex;gap:18px;font-size:14px}
+nav .links a{color:var(--muted);text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:#3f7cf0}
+.btn:focus-visible,.ghost:focus-visible,summary:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.ghost:hover{border-color:#3a4252}
+.hero{padding:clamp(36px,6vw,88px) 0 clamp(40px,6vw,96px);background:radial-gradient(900px 500px at 85% 30%,#16264a 0%,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800;text-wrap:balance}
+.hero h1 span{color:var(--blue2)}
+.lede{font-size:18px;color:var(--muted);max-width:34em;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.meta{margin-top:16px;font-size:14px;color:var(--muted)}
+#dlmsg{margin-top:12px;font-size:14px;min-height:1.4em}
+#dlmsg.ok{color:var(--green)}#dlmsg.err{color:#ff8080}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+/* app window picture */
+.win{background:#0f1115;border:1px solid #2a2f3a;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 0 1px #000}
+.bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;background:#151820;border-bottom:1px solid #222733;font-size:13px;color:var(--muted)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2c3240}
+.bar b{margin-left:8px;color:var(--ink);font-weight:500}
+.wbody{padding:18px}
+.paste{display:flex;gap:8px}
+.paste div{flex:1;padding:11px 13px;border-radius:10px;border:2px solid var(--blue);background:#11141a;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.paste span{padding:11px 16px;border-radius:10px;background:var(--blue);font-weight:600;font-size:14px;white-space:nowrap}
+.jobs{margin-top:16px;display:grid;gap:10px}
+.job{border:1px solid #2a2f3a;border-radius:10px;padding:12px 14px;background:#181b22}
+.job .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job .s{font-size:12px;color:var(--muted);margin:2px 0 8px}
+.trk{height:8px;border-radius:4px;background:#252a35;overflow:hidden}
+.fil{height:100%;border-radius:4px;background:var(--blue)}
+.fil.ok{background:var(--green)}
+.fil.run{animation:grow 6s ease-in-out infinite alternate}
+@keyframes grow{from{width:38%}to{width:74%}}
+.job .i{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-top:6px}
+.job .i b{color:var(--ink)}
+.acts{display:flex;gap:6px;margin-top:8px}
+.acts span{font-size:12px;padding:5px 10px;border-radius:7px;background:#232835;border:1px solid #2a2f3a}
+.cap{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+/* sections */
+.band{padding:clamp(48px,6vw,96px) 0;border-top:1px solid var(--line)}
+.band.alt{background:var(--bg2)}
+.band h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;max-width:18em;text-wrap:balance}
+.sub{color:var(--muted);font-size:17px;max-width:40em;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.f svg{width:30px;height:30px;color:var(--blue2)}
+.f h3{font-size:19px;margin:14px 0 8px}
+.f p{margin:0;color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;counter-reset:s}
+.step{position:relative;padding:22px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.step .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font:800 18px "Inter Tight",sans-serif}
+.step h3{font-size:19px;margin:16px 0 8px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step code{background:#0f1218;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
+.sites{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:32px}
+.site{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.site b{display:block;font:700 18px "Inter Tight",sans-serif}
+.site span{font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:24px;color:var(--muted);font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 18px;color:var(--muted)}
+.note{margin-top:32px;padding:18px 20px;border-radius:14px;border:1px solid #4a3a16;background:#1c170b;color:#f3dfb2;font-size:15px}
+.final{text-align:center}
+.final h2{margin:0 auto}
+.final .sub{margin:14px auto 28px}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:980px){.sites{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}}
+@media (max-width:600px){.grid,.steps{grid-template-columns:minmax(0,1fr)}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}.paste span{display:none}.hero h1{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.fil.run{animation:none;width:62%}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Link Downloader home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f8cff"/><rect x="13.2" y="6" width="5.6" height="11" fill="#fff"/><path d="M7 15.6h18L16 24z" fill="#fff"/><rect x="7" y="25.6" width="18" height="2.8" fill="#fff"/></svg>
+      Link Downloader
+    </a>
+    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="src" href="#" hidden>Source code</a></div>
+    <a class="btn sm dl" href="LinkDownloader.zip" download>Download</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Paste a link. <span>Get the video.</span></h1>
+      <p class="lede">A free Windows app that saves videos and music from YouTube, Instagram, TikTok, Facebook and Pinterest. No ads, no account, no website in the middle. It all runs on your own PC.</p>
+      <div class="cta">
+        <a class="btn dl" href="LinkDownloader.zip" download id="dl-hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Download for Windows
+        </a>
+        <a class="ghost" href="#how">How to install</a>
+      </div>
+      <div class="meta">Free · Windows 10 and 11 · under 40 KB, plus free tools Setup installs for you</div>
+      <div id="dlmsg" role="status"></div>
+      <div class="chips"><span class="chip">MP4 video</span><span class="chip">MP3 audio</span><span class="chip">Up to 4K</span><span class="chip">Long videos and streams</span></div>
+    </div>
+    <div>
+      <div class="win" role="img" aria-label="The Link Downloader app window with three downloads: one finished, one at 62 percent, one converting to MP3">
+        <div class="bar"><i></i><i></i><i></i><b>Link Downloader</b></div>
+        <div class="wbody">
+          <div class="paste"><div>https://www.instagram.com/reel/C9x2…</div><span>Download</span></div>
+          <div class="jobs">
+            <div class="job"><div class="t">Morning hike in the Western Ghats</div><div class="s">Video (MP4) · Downloading video</div><div class="trk"><div class="fil run" style="width:62%"></div></div><div class="i"><span><b>62.4%</b> · 184 MiB of 296 MiB</span><span>14.2 MiB/s · 0:08 left</span></div></div>
+            <div class="job"><div class="t">Lo-fi beats to study to</div><div class="s">Audio (MP3) · Converting to MP3</div><div class="trk"><div class="fil" style="width:100%;opacity:.55"></div></div><div class="i"><span><b>Almost done…</b></span><span></span></div></div>
+            <div class="job"><div class="t">Street food tour, part 3</div><div class="s">Video (MP4) · Done</div><div class="trk"><div class="fil ok" style="width:100%"></div></div><div class="i"><span><b>Done</b></span><span>Street_food_tour_part_3.mp4</span></div><div class="acts"><span>Play</span><span>Show in folder</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">The real app window. Titles shown are examples.</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Everything you need, nothing you don't</h2>
+    <p class="sub">Built on yt-dlp, the widely used open-source downloader, wrapped in a simple window anyone can use.</p>
+    <div class="grid">
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><h3>Video or audio</h3><p>Save the full video as MP4, or just the sound as a high-quality MP3 for music and podcasts.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg><h3>Live progress</h3><p>See percentage, size, speed and time left for every download, and keep pasting while it works.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Long videos welcome</h3><p>Three-hour streams and full movies are fine. Dropped connections are retried on their own.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Private by design</h3><p>No website in the middle sees your links. The app answers only your own PC and stops when you close it.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><h3>One-click updates</h3><p>When a site changes, press Update downloader to fetch the newest yt-dlp in seconds.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><h3>Tidy files</h3><p>Everything lands in Downloads\LinkDownloader with clean names. Play it or open the folder in one click.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2>Set up in about two minutes</h2>
+    <p class="sub">Setup installs the app for your Windows account and, if needed, three free tools: Python, yt-dlp and FFmpeg. It asks before installing anything.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Download and extract</h3><p>Click Download, then right-click <code>LinkDownloader.zip</code> and choose Extract All.</p></div>
+      <div class="step"><div class="n">2</div><h3>Run Setup</h3><p>Double-click <code>Setup.bat</code> in the extracted folder. Type <code>Y</code> if it offers to install missing tools.</p></div>
+      <div class="step"><div class="n">3</div><h3>Open and paste</h3><p>Open Link Downloader from your Desktop or Start Menu, paste a link and press Download.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sites">
+  <div class="wrap">
+    <h2>Works with the sites you use</h2>
+    <div class="sites">
+      <div class="site"><b>YouTube</b><span>Videos, Shorts, past live streams</span></div>
+      <div class="site"><b>Instagram</b><span>Public reels and posts</span></div>
+      <div class="site"><b>TikTok</b><span>Public videos</span></div>
+      <div class="site"><b>Facebook</b><span>Public videos and reels</span></div>
+      <div class="site"><b>Pinterest</b><span>Video pins</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap two">
+    <div>
+      <h2>Questions</h2>
+      <p class="sub">Straight answers about safety, setup and what works.</p>
+    </div>
+    <div>
+      <details open><summary>Is it really free?</summary><p>Yes. No ads, no trial, no account. It is a small app built on free, open-source tools.</p></details>
+      <details><summary>Is it safe to install?</summary><p>The app is a few plain-text PowerShell scripts you can read in Notepad. The tools it uses come from their official sources through winget, Windows' own installer, which checks each file's fingerprint before installing.</p></details>
+      <details><summary>Why does it need Python?</summary><p>Windows Smart App Control blocks the unsigned yt-dlp.exe. Running yt-dlp through the officially signed Python avoids that without turning off any protection. Never turn Smart App Control off to make a downloader work.</p></details>
+      <details><summary>Windows warned me about the files. What should I do?</summary><p>Files from the internet are marked by Windows, and this free app has no paid code-signing certificate. If you see "Windows protected your PC", choose More info, then Run anyway. If files are still blocked, right-click the zip, choose Properties, tick Unblock, then extract again. Setup also removes the mark from its own folder.</p></details>
+      <details><summary>Can I see the code?</summary><p>Yes. Link Downloader is open source under the MIT license. Every file is plain text, so you can read exactly what it does before you run it.</p></details>
+      <details><summary>A download failed. What now?</summary><p>Press Update downloader in the app and try again. Sites change often and yt-dlp updates quickly. Private or login-only posts cannot be downloaded.</p></details>
+      <details><summary>The video plays with sound but a black screen.</summary><p>The highest-quality YouTube videos use the AV1 format. Install the free AV1 Video Extension from the Microsoft Store, or play the file in VLC.</p></details>
+      <details><summary>Does it work on Mac or phones?</summary><p>Not yet. It is made for Windows 10 and 11.</p></details>
+      <details><summary>How do I uninstall it?</summary><p>Open %LOCALAPPDATA%\LinkDownloader, right-click Uninstall.ps1 and choose Run with PowerShell. Your downloaded files are kept.</p></details>
+    </div>
+  </div>
+  <div class="wrap"><div class="note">Download only videos you made or have permission to save, and respect each site's terms and creators' copyright. Link Downloader is an independent project and is not affiliated with YouTube, Google, Meta, Instagram, Facebook, TikTok or Pinterest.</div></div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>Ready when you are</h2>
+    <p class="sub">Download the app, run Setup once, and every link after that is one paste away.</p>
+    <div class="cta"><a class="btn dl" href="LinkDownloader.zip" download>Download for Windows</a><a class="ghost src" href="#" hidden>View the source code</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Link Downloader · free for Windows 10 and 11</span><span>Powered by yt-dlp and FFmpeg</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+  const FILES = {};
+  const msg = document.getElementById('dlmsg');
+  const say = (t, cls) => { msg.textContent = t; msg.className = cls || ''; };
+  let downloads = null;
+  if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function buildZip() {
+    const zip = new JSZip();
+    const dir = zip.folder('LinkDownloader');
+    for (const [name, data] of Object.entries(FILES)) dir.file(name, b64(data));
+    return zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
+  }
+
+  // On GitHub Pages (user.github.io/repo), link to the source repository.
+  const gh = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if (gh) {
+    const repo = location.pathname.split('/').filter(Boolean)[0];
+    const href = 'https://github.com/' + gh[1] + (repo ? '/' + repo : '');
+    document.querySelectorAll('.src').forEach(a => { a.href = href; a.hidden = false; });
+  }
+  const embedded = Object.keys(FILES).length > 0;   // claude.ai build: zip is made in the browser
+
+  async function onDownload(ev) {
+    if (!embedded) return;                          // public build: the link downloads LinkDownloader.zip
+    ev.preventDefault();
+    document.getElementById('top').scrollIntoView({ behavior: 'smooth' });
+    if (!window.JSZip) { say("The download couldn't be prepared. Reload the page and try again.", 'err'); return; }
+    if (!downloads) { say('Downloads work on the published page. Open it from its link and try again.', 'err'); return; }
+    say('Preparing LinkDownloader.zip…');
+    try {
+      const data = await buildZip();
+      await downloads.save({ filename: 'LinkDownloader.zip', data });
+      say('Saved LinkDownloader.zip. Extract it and double-click Setup.bat.', 'ok');
+    } catch (e) {
+      say('The download was cancelled or blocked. Press Download to try again.', 'err');
+    }
+  }
+  document.querySelectorAll('.dl').forEach(b => b.addEventListener('click', onDownload));
+}
+</script>
+</body>
+</html>
