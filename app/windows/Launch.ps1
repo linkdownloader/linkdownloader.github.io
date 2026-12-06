@@ -1,6 +1,6 @@
 # Opens Link Downloader in its own app window (starts the background server if needed).
 $AppDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Url    = 'http://localhost:8765/'
+$Url    = 'http://127.0.0.1:8765/'
 
 function Test-Server {
     try { (Invoke-WebRequest "$($Url)ping" -Headers @{ 'X-LinkDL' = '1' } -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200 }

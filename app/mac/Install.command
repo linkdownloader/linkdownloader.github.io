@@ -76,7 +76,7 @@ cat > "$APP/Contents/MacOS/LinkDownloader" <<'LAUNCH'
 # Starts the Link Downloader server (if needed) and opens its window.
 R="$(cd "$(dirname "$0")/../Resources" && pwd)"
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-URL="http://localhost:8765/"
+URL="http://127.0.0.1:8765/"
 ping_app() { curl -s -m 2 -H 'X-LinkDL: 1' "${URL}ping" >/dev/null 2>&1; }
 if ! ping_app; then
   PY="$(command -v python3)"

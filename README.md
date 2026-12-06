@@ -13,11 +13,12 @@ Website: **https://linkdownloader.github.io**
 ## Install
 
 ### Windows 10 and 11
-1. Download [`LinkDownloader-Windows.zip`](docs/LinkDownloader-Windows.zip), right-click it and choose **Extract All**.
+1. Download [`LinkDownloader-Windows.zip`](docs/LinkDownloader-Windows.zip). Right-click it → **Properties** → tick **Unblock** → **OK**.
+   Then right-click it → **Extract All**.
 2. **Right-click** `Install.ps1` → **Run with PowerShell**. If Python, yt-dlp or FFmpeg are missing, it asks before installing them with winget.
 3. Open **Link Downloader** from your Desktop or Start Menu.
 
-There is no `.bat` or `.exe` on purpose: Windows Smart App Control blocks unsigned ones downloaded from the internet, but allows a PowerShell script you start yourself.
+The Unblock step is needed because Windows Smart App Control blocks unsigned scripts that carry the "downloaded from the internet" mark. Unblocking removes that mark from this one file; Smart App Control stays on.
 
 ### macOS 11 and newer
 1. Download [`LinkDownloader-Mac.zip`](docs/LinkDownloader-Mac.zip) and unzip it.

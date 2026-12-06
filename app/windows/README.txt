@@ -5,7 +5,9 @@ Paste a YouTube, Instagram, TikTok, Facebook or Pinterest link and save it
 as a video (MP4) or audio (MP3). Everything runs on your own PC.
 
 SETUP
-1. Extract this zip to any folder.
+1. Before extracting: right-click the zip > Properties > tick Unblock > OK.
+   (Smart App Control blocks downloaded scripts until you do.)
+   Then right-click the zip > Extract All.
 2. RIGHT-CLICK Install.ps1 and choose "Run with PowerShell".
    (Not a double-click: that only opens it in Notepad.)
    It installs the app for your user account and adds "Link Downloader"

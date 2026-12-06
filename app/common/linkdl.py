@@ -342,7 +342,7 @@ def main():
     server.daemon_threads = True
     if APP_MODE:
         threading.Thread(target=watch_idle, args=(server,), daemon=True).start()
-    say(f'Link Downloader {VERSION} on http://localhost:{PORT}/  (files: {OUT_DIR})')
+    say(f'Link Downloader {VERSION} on http://127.0.0.1:{PORT}/  (files: {OUT_DIR})')
     if not YTDLP:
         say('Warning: yt-dlp not found.')
     server.serve_forever()
