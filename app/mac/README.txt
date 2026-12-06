@@ -18,8 +18,7 @@ USING IT
 - Paste a link, choose Video (MP4) or Audio only (MP3), press Download.
 - Files are saved in Downloads/LinkDownloader.
 - If a site stops working, press "Update downloader" in the app.
-- While the app is open you can also paste links on the website,
-  https://linkdownloader.github.io, in Chrome, Edge, Brave or Firefox.
+- Website and updates: https://linkdownloader.github.io
 - The app window opens in Chrome, Edge or Brave if you have one; otherwise
   in your default browser.
 

@@ -5,7 +5,6 @@ A free app for **Windows and Mac** that saves videos and music from **YouTube, I
 Website: **https://linkdownloader.github.io**
 
 - No ads, no account, no server in the middle: everything runs on your own computer
-- Paste links in the app, or in the paste box on the website while the app is open
 - Live progress with percentage, speed and time left
 - Works with long videos and past live streams
 - One-click **Update downloader** when a site changes
@@ -38,7 +37,7 @@ Files are saved to `Downloads/LinkDownloader`.
 | `docs/` | The website (GitHub Pages) and the two zips |
 | `build.py` | Rebuilds the zips: `python build.py` |
 
-The server answers only its own window and the official website (`https://linkdownloader.github.io`, via CORS with a required `X-LinkDL` header). On Windows, yt-dlp runs through Python rather than as `yt-dlp.exe`, because Smart App Control blocks the unsigned exe.
+The server answers only its own window on your computer (it needs a matching `Host` and an `X-LinkDL` header, and refuses other websites). On Windows, yt-dlp runs through Python rather than as `yt-dlp.exe`, because Smart App Control blocks the unsigned exe.
 
 ## Uninstall
 

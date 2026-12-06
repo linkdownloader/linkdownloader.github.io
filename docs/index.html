@@ -11,10 +11,10 @@
 <style>
 /* VOICE occasion: a confident little product site, calm and trustworthy
    IDEA the app itself: a dark window where pasted links turn into files
-   PICTURE a real paste box that hands links to the app, beside the app window drawn large
+   PICTURE the app window drawn large, beside the title and download buttons
    COLOUR night ground #0b0d12, app blue #4f8cff, done green #3ecf8e, white ink
    TYPE Inter Tight 800 display + Inter text
-   LAYOUT laptop: title + paste box left, app window right; phone: title, paste box, window */
+   LAYOUT laptop: title + buttons left, app window right; phone: title, buttons, window */
 :root{color-scheme:dark;--bg:#0b0d12;--bg2:#11141b;--card:#171b23;--field:#0f1218;--line:#262c38;--ink:#eef1f6;--muted:#9aa2b3;--blue:#4f8cff;--blue2:#7aa8ff;--green:#3ecf8e;--red:#ff8080;--amber:#ffcf7a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -37,41 +37,13 @@ nav .links a:hover{color:var(--ink)}
 .btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
 .ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;font:500 16px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .ghost:hover{border-color:#3a4252}
-.btn:focus-visible,.ghost:focus-visible,summary:focus-visible,input:focus-visible,.seg label:focus-within{outline:3px solid var(--blue2);outline-offset:3px}
+.btn:focus-visible,.ghost:focus-visible,summary:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
 .hero{padding:clamp(32px,5vw,80px) 0 clamp(40px,6vw,88px);background:radial-gradient(900px 500px at 85% 30%,#16264a 0%,transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hero h1{font-size:clamp(40px,5.2vw,64px);font-weight:800;text-wrap:balance}
 .hero h1 span{color:var(--blue2)}
 .lede{font-size:18px;color:var(--muted);max-width:34em;margin:18px 0 24px}
-/* paste box */
-.paste-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.paste-row{display:flex;gap:8px}
-.paste-row input{flex:1;min-height:52px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:16px Inter,sans-serif}
-.paste-row input::placeholder{color:#6f7787}
-.opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg label{display:flex;align-items:center;min-height:40px;padding:0 14px;font-size:14px;color:var(--muted);cursor:pointer}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:checked){background:#23314f;color:var(--ink)}
-.hint{font-size:13px;color:var(--muted)}
-#perr{color:var(--red);font-size:14px;margin-top:10px}
-.panel{margin-top:14px;padding:14px;border-radius:12px;background:var(--field);border:1px solid var(--line)}
-.panel .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.panel .s{font-size:13px;color:var(--muted);margin:2px 0 10px}
-.trk{height:10px;border-radius:5px;background:#252a35;overflow:hidden}
-.fil{height:100%;width:0;border-radius:5px;background:var(--blue);transition:width .4s ease}
-.fil.busy{width:100%!important;opacity:.5;animation:pulse 1.2s ease-in-out infinite}
-.fil.ok{background:var(--green)}
-.fil.bad{background:var(--red);width:100%!important}
-@keyframes pulse{50%{opacity:.2}}
-.pinfo{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-top:8px}
-.pinfo b{color:var(--ink)}
-.need{margin-top:14px;padding:16px;border-radius:12px;border:1px solid #3b4a6b;background:#121a2b}
-.need h3{font-size:18px;margin-bottom:6px}
-.need p{margin:0 0 12px;color:var(--muted);font-size:15px}
-.need .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.wait{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:12px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 1.2s ease-in-out infinite}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
 .meta{margin-top:14px;font-size:14px;color:var(--muted)}
 /* app window picture */
 .win{background:#0f1115;border:1px solid #2a2f3a;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 0 1px #000}
@@ -135,8 +107,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:980px){.sites{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.hero .wrap,.two,.oses{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}}
-@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}.paste-row{flex-direction:column}.wpaste span{display:none}.hero h1{font-size:40px}}
-@media (prefers-reduced-motion:reduce){.run,.fil.busy,.dot{animation:none}.run{width:62%}html{scroll-behavior:auto}}
+@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}.wpaste span{display:none}.hero h1{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.run{animation:none}.run{width:62%}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -155,42 +127,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <div>
       <h1>Paste a link. <span>Get the video.</span></h1>
-      <p class="lede">Save videos and music from YouTube, Instagram, TikTok, Facebook and Pinterest with a free app for Windows and Mac. Paste below and your app does the rest.</p>
-
-      <form class="paste-card" id="pf" novalidate>
-        <div class="paste-row">
-          <input id="purl" type="url" inputmode="url" autocomplete="off" placeholder="Paste a YouTube, Instagram or TikTok link" aria-label="Video link">
-          <button class="btn" id="pgo" type="submit">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-            Download
-          </button>
-        </div>
-        <div class="opts">
-          <div class="seg" role="radiogroup" aria-label="Format">
-            <label><input type="radio" name="pmode" value="video" checked>Video (MP4)</label>
-            <label><input type="radio" name="pmode" value="audio">Audio (MP3)</label>
-          </div>
-          <span class="hint">Downloads go through the free app on your computer.</span>
-        </div>
-        <div id="perr" role="alert"></div>
-
-        <div class="panel" id="pprog" hidden>
-          <div class="t" id="ptitle">Getting video info…</div>
-          <div class="s" id="pstage">Starting…</div>
-          <div class="trk"><div class="fil busy" id="pfill"></div></div>
-          <div class="pinfo"><span id="pleft"><b>Starting…</b></span><span id="pright"></span></div>
-        </div>
-
-        <div class="need" id="pneed" hidden>
-          <h3 id="pneedh">Get the free app to download</h3>
-          <p id="pneedp">Link Downloader isn't running on this computer. Install it once, then every link you paste here downloads straight to your Downloads folder.</p>
-          <div class="row">
-            <a class="btn dl-mine" href="LinkDownloader-Windows.zip" download>Download for Windows</a>
-            <a class="ghost" href="#get">Other systems</a>
-          </div>
-          <div class="wait" id="pwait"><span class="dot"></span><span>Already installed? Open Link Downloader and this download starts by itself.</span></div>
-        </div>
-      </form>
+      <p class="lede">Save videos and music from YouTube, Instagram, TikTok, Facebook and Pinterest with a free app for Windows and Mac. Paste a link in the app, choose video or MP3, and it lands in your Downloads folder.</p>
+      <div class="ctas">
+        <a class="btn dl-mine" href="LinkDownloader-Windows.zip" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span>Download for Windows</span>
+        </a>
+        <a class="ghost dl-other" href="LinkDownloader-Mac.zip" download>Download for Mac</a>
+      </div>
       <div class="meta">Free · Windows 10 and 11 · macOS 11 and newer · No account, no ads</div>
     </div>
 
@@ -244,10 +188,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <p class="sub">Built on yt-dlp, the widely used open-source downloader, wrapped in a simple window anyone can use.</p>
     <div class="grid">
       <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><h3>Video or audio</h3><p>Save the full video as MP4, or just the sound as a high-quality MP3 for music and podcasts.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4h8v4H8z"/><path d="M6 6H4v14h16V6h-2"/><path d="M9 13h6M9 16h4"/></svg><h3>Paste here or in the app</h3><p>Paste links on this page or in the app window. Either way the file lands in your Downloads folder.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4h8v4H8z"/><path d="M6 6H4v14h16V6h-2"/><path d="M9 13h6M9 16h4"/></svg><h3>Paste and go</h3><p>Copy a link, paste it in the app, press Download. The file lands in your Downloads folder.</p></div>
       <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg><h3>Live progress</h3><p>Percentage, size, speed and time left for every download, and you can keep pasting while it works.</p></div>
       <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Long videos welcome</h3><p>Three-hour streams and full movies are fine. Dropped connections are retried on their own.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Private by design</h3><p>No server of ours sees your links: the download happens on your own computer, and the app answers only this page and its own window.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Private by design</h3><p>No server of ours sees your links: the download happens on your own computer, and the app only answers its own window on your computer.</p></div>
       <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><h3>One-click updates</h3><p>When a site changes, press Update downloader in the app to fetch the newest yt-dlp in seconds.</p></div>
     </div>
   </div>
@@ -274,9 +218,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
     <div>
       <details open><summary>Is it really free?</summary><p>Yes. No ads, no trial, no account, no daily limit. It is a small open-source app built on free tools.</p></details>
-      <details><summary>How does the paste box on this page work?</summary><p>This page has no download server. When you press Download, it hands the link to the Link Downloader app running on your own computer, which downloads it and reports progress back here. That's why the app needs to be installed and open.</p></details>
-      <details><summary>My browser asked to allow access to apps on this device.</summary><p>That's the paste box talking to the app on your computer. Choose Allow. It only reaches Link Downloader, at 127.0.0.1 port 8765.</p></details>
-      <details><summary>The paste box doesn't work in Safari.</summary><p>Safari doesn't let websites talk to apps on your Mac. Paste the link in the Link Downloader window instead, or use this page in Chrome, Edge, Brave or Firefox.</p></details>
       <details><summary>Is it safe to install?</summary><p>The app is plain-text scripts you can read before running. The tools it uses come from their official sources through winget on Windows or Homebrew on Mac, which check every file before installing.</p></details>
       <details><summary>Windows or macOS warned me about the files.</summary><p>This free app has no paid code-signing certificate. On Windows, choose More info, then Run anyway. On Mac, right-click the file and choose Open, then Open again.</p></details>
       <details><summary>A download failed. What now?</summary><p>Press Update downloader in the app and try again. Sites change often and yt-dlp updates quickly. Private or login-only posts cannot be downloaded.</p></details>
@@ -291,7 +232,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band final">
   <div class="wrap">
     <h2>Ready when you are</h2>
-    <p class="sub">Install the app once, and every link after that is one paste away, here or in the app.</p>
+    <p class="sub">Install the app once, and every link after that is one paste away.</p>
     <div class="row"><a class="btn" href="LinkDownloader-Windows.zip" download>Download for Windows</a><a class="ghost" href="LinkDownloader-Mac.zip" download>Download for Mac</a><a class="ghost src" href="#" hidden>View the source code</a></div>
   </div>
 </section>
@@ -302,125 +243,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 {
-  const LOCAL = 'http://127.0.0.1:8765';
-  const SITES = /^https?:\/\/([a-z0-9-]+\.)*(youtube\.com|youtu\.be|instagram\.com|tiktok\.com|facebook\.com|fb\.watch|fb\.com|pinterest\.[a-z.]+|pin\.it)(\/|$|\?)/i;
-  const $ = id => document.getElementById(id);
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const call = (path, opts = {}) => fetch(LOCAL + path, { ...opts, cache: 'no-store', headers: { 'X-LinkDL': '1', 'Content-Type': 'application/json' } });
-
-  // Which system is this?
   const ua = navigator.userAgent;
   const isMac = /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua);
   const isWin = /Windows/.test(ua);
-  const isMobile = /Android|iPhone|iPad|Mobile/.test(ua);
-  const isSafari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox|OPR|Brave/.test(ua);
   const mine = isMac ? 'os-mac' : isWin ? 'os-win' : null;
-  if (mine) { $(mine).classList.add('mine'); $(mine).querySelector('.tag').hidden = false; }
-  const dlMine = document.querySelector('.dl-mine');
-  if (isMac) { dlMine.href = 'LinkDownloader-Mac.zip'; dlMine.textContent = 'Download for Mac'; }
-
-  // Source link on GitHub Pages
+  if (mine) { const el = document.getElementById(mine); el.classList.add('mine'); el.querySelector('.tag').hidden = false; }
+  if (isMac) {
+    const a = document.querySelector('.dl-mine'), b = document.querySelector('.dl-other');
+    a.href = 'LinkDownloader-Mac.zip'; a.querySelector('span').textContent = 'Download for Mac';
+    b.href = 'LinkDownloader-Windows.zip'; b.textContent = 'Download for Windows';
+  }
   const gh = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
   if (gh) {
     const repo = location.pathname.split('/').filter(Boolean)[0] || (gh[1] + '.github.io');
     document.querySelectorAll('.src').forEach(a => { a.href = 'https://github.com/' + gh[1] + '/' + repo; a.hidden = false; });
   }
-
-  async function appRunning() {
-    try { const r = await call('/ping'); return r.ok; } catch { return false; }
-  }
-
-  function showNeed(kind) {
-    $('pneed').hidden = false;
-    $('pwait').hidden = kind !== 'install';
-    if (kind === 'mobile') {
-      $('pneedh').textContent = 'Use a computer for this one';
-      $('pneedp').textContent = 'Link Downloader is an app for Windows and Mac computers. Open this page on your computer to install it and paste links there.';
-    } else if (kind === 'safari') {
-      $('pneedh').textContent = "Safari can't reach the app";
-      $('pneedp').textContent = "Safari doesn't let websites talk to apps on your Mac. Paste the link in the Link Downloader window instead, or use this page in Chrome, Edge, Brave or Firefox.";
-    } else {
-      $('pneedh').textContent = 'Get the free app to download';
-      $('pneedp').textContent = "Link Downloader isn't running on this computer. Install it once, then every link you paste here downloads straight to your Downloads folder.";
-    }
-  }
-
-  function render(s, mode) {
-    $('pprog').hidden = false;
-    if (s.title) $('ptitle').textContent = s.title;
-    const kind = mode === 'audio' ? 'Audio (MP3)' : 'Video (MP4)';
-    const merging = /Joining|Converting/.test(s.stage || '');
-    $('pstage').textContent = kind + ' · ' + (s.stage || '');
-    const fill = $('pfill');
-    if (s.state === 'done') {
-      fill.className = 'fil ok'; fill.style.width = '100%';
-      $('pleft').innerHTML = '<b>Saved</b>';
-      $('pright').textContent = 'Downloads › LinkDownloader';
-      $('pstage').textContent = kind + ' · ' + (s.file || 'Done');
-    } else if (s.percent == null || merging) {
-      fill.className = 'fil busy';
-      $('pleft').innerHTML = merging ? '<b>Almost done…</b>' : '<b>Starting…</b>';
-      $('pright').textContent = '';
-    } else {
-      fill.className = 'fil'; fill.style.width = s.percent + '%';
-      const b = document.createElement('b'); b.textContent = s.percent.toFixed(1) + '%';
-      $('pleft').replaceChildren(b, document.createTextNode(s.downloaded ? ' · ' + s.downloaded + (s.total ? ' of ' + s.total : '') : ''));
-      $('pright').textContent = [s.speed, s.eta ? s.eta + ' left' : ''].filter(Boolean).join(' · ');
-    }
-  }
-
-  let busy = false;
-  async function run(url, mode) {
-    $('pneed').hidden = true;
-    $('ptitle').textContent = 'Getting video info…';
-    render({ stage: 'Starting…', percent: null }, mode);
-    let r, data;
-    try {
-      r = await call('/download', { method: 'POST', body: JSON.stringify({ url, mode }) });
-      data = await r.json();
-    } catch { $('pprog').hidden = true; showNeed('install'); return false; }
-    if (!r.ok) { $('pprog').hidden = true; $('perr').textContent = data.error || 'The download could not start.'; return true; }
-    while (true) {
-      await sleep(1000);
-      let s;
-      try { s = await (await call('/progress?id=' + encodeURIComponent(data.id))).json(); }
-      catch { $('perr').textContent = 'Lost contact with the app. Is Link Downloader still open?'; return true; }
-      render(s, mode);
-      if (s.state === 'error') {
-        $('pfill').className = 'fil bad';
-        $('pstage').textContent = 'Failed';
-        const b = document.createElement('b'); b.style.color = 'var(--red)'; b.textContent = s.error || 'Download failed.';
-        $('pleft').replaceChildren(b); $('pright').textContent = '';
-        return true;
-      }
-      if (s.state === 'done') { $('purl').value = ''; return true; }
-    }
-  }
-
-  $('purl').addEventListener('input', () => { $('perr').textContent = ''; });
-  $('pf').addEventListener('submit', async e => {
-    e.preventDefault();
-    if (busy) return;
-    const url = $('purl').value.trim();
-    const mode = document.querySelector('input[name=pmode]:checked').value;
-    $('perr').textContent = '';
-    if (!url) { $('perr').textContent = 'Paste a link first.'; $('purl').focus(); return; }
-    if (!SITES.test(url)) { $('perr').textContent = 'Paste a YouTube, Instagram, TikTok, Facebook or Pinterest link.'; return; }
-    $('pprog').hidden = true;
-    if (isMobile) { showNeed('mobile'); return; }
-    busy = true; $('pgo').disabled = true;
-    try {
-      if (await appRunning()) { await run(url, mode); return; }
-      if (isSafari) { showNeed('safari'); return; }
-      showNeed('install');
-      // Start by itself once the app is opened (checks for 5 minutes).
-      for (let i = 0; i < 150; i++) {
-        await sleep(2000);
-        if (await appRunning()) { await run(url, mode); return; }
-      }
-      $('pwait').hidden = true;
-    } finally { busy = false; $('pgo').disabled = false; }
-  });
 }
 </script>
 </body>

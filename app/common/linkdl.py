@@ -2,9 +2,8 @@
 """Link Downloader - local server for Windows and macOS.
 
 Runs on http://127.0.0.1:8765 and downloads YouTube, Instagram, TikTok,
-Facebook and Pinterest links with yt-dlp (+ FFmpeg). It serves the app's own
-window, and also accepts links from the official website
-(https://linkdownloader.github.io) so its paste box can hand links to the app.
+Facebook and Pinterest links with yt-dlp (+ FFmpeg). It serves only the app's
+own window on this computer.
 
     python linkdl.py          run until stopped
     python linkdl.py --app    quit about 40 s after the app window closes
@@ -33,9 +32,6 @@ IS_MAC = sys.platform == 'darwin'
 APP_MODE = '--app' in sys.argv
 IDLE_LIMIT = 40  # seconds without the app window's heartbeat before quitting (app mode)
 
-# The website may use only these endpoints, and only from its own address.
-SITE_ORIGINS = {'https://linkdownloader.github.io'}
-SITE_PATHS = {'/ping', '/download', '/progress'}
 SITES = re.compile(r'^https?://([a-z0-9-]+\.)*(youtube\.com|youtu\.be|instagram\.com|tiktok\.com|facebook\.com|'
                    r'fb\.watch|fb\.com|pinterest\.[a-z.]+|pin\.it)(/|$|\?)', re.I)
 HOST_OK = re.compile(r'^(localhost|127\.0\.0\.1)(:\d+)?$', re.I)
@@ -228,21 +224,11 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     # --- helpers ---------------------------------------------------------
-    def origin(self):
-        return self.headers.get('Origin')
-
-    def cors(self):
-        o = self.origin()
-        if o in SITE_ORIGINS:
-            self.send_header('Access-Control-Allow-Origin', o)
-            self.send_header('Vary', 'Origin')
-
     def send_bytes(self, code, body, ctype):
         self.send_response(code)
         self.send_header('Content-Type', ctype)
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
-        self.cors()
         self.end_headers()
         self.wfile.write(body)
 
@@ -250,12 +236,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_bytes(code, json.dumps(obj).encode('utf-8'), 'application/json; charset=utf-8')
 
     def allowed(self, path):
-        """Only this computer's app window, or the official website's paste box."""
+        """Only the app's own window on this computer."""
         if not HOST_OK.match(self.headers.get('Host', '')):
             return False
-        o = self.origin()
-        if o in SITE_ORIGINS:
-            return path in SITE_PATHS and self.headers.get('X-LinkDL') == '1'
+        o = self.headers.get('Origin')
         if o and o not in (f'http://localhost:{PORT}', f'http://127.0.0.1:{PORT}'):
             return False
         if path in ('/', '/app.ico', '/icon.png'):
@@ -264,17 +248,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # --- verbs -----------------------------------------------------------
     def do_OPTIONS(self):
-        path = urlparse(self.path).path
-        if not HOST_OK.match(self.headers.get('Host', '')) or self.origin() not in SITE_ORIGINS or path not in SITE_PATHS:
-            self.send_response(403)
-            self.end_headers()
-            return
-        self.send_response(204)
-        self.cors()
-        self.send_header('Access-Control-Allow-Methods', 'GET, POST')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type, X-LinkDL')
-        self.send_header('Access-Control-Allow-Private-Network', 'true')
-        self.send_header('Access-Control-Max-Age', '600')
+        self.send_response(403)  # no other website may call the app
         self.end_headers()
 
     def do_GET(self):
