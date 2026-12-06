@@ -13,6 +13,16 @@ Website: **https://linkdownloader.github.io**
 ## Install
 
 ### Windows 10 and 11
+Press **Win + R**, enter this line and press **Enter**:
+
+```
+powershell -ExecutionPolicy Bypass -Command "irm https://linkdownloader.github.io/install.ps1 | iex"
+```
+
+It runs [`docs/install.ps1`](docs/install.ps1), which downloads the zip below and runs its `Install.ps1`. If Python, yt-dlp or FFmpeg are missing, it asks before installing them with winget. Then open **Link Downloader** from your Desktop or Start Menu.
+
+Or install from the zip:
+
 1. Download [`LinkDownloader-Windows.zip`](docs/LinkDownloader-Windows.zip). Right-click it → **Properties** → tick **Unblock** → **OK**.
    Then right-click it → **Extract All**.
 2. **Right-click** `Install.ps1` → **Run with PowerShell**. If Python, yt-dlp or FFmpeg are missing, it asks before installing them with winget.
