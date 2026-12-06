@@ -138,7 +138,7 @@ details.alt p{font-size:14px;margin:6px 0 0}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           <span>Install on Windows</span>
         </a>
-        <a class="ghost dl-other" href="LinkDownloader-Mac.zip" download>Download for Mac</a>
+        <a class="ghost dl-other" href="#os-mac">Install on Mac</a>
       </div>
       <div class="meta">Free · Windows 10 and 11 · macOS 11 and newer · No account, no ads</div>
     </div>
@@ -169,7 +169,7 @@ details.alt p{font-size:14px;margin:6px 0 0}
         <ol>
           <li>Press <kbd>Win</kbd> + <kbd>R</kbd> on your keyboard. The Run box opens.</li>
           <li>Copy this line, paste it in the Run box, press <b>Enter</b>:
-            <div class="cmd"><code id="wincmd">powershell -ExecutionPolicy Bypass -Command &quot;irm https://linkdownloader.github.io/install.ps1 | iex&quot;</code><button class="ghost sm" type="button" id="copycmd">Copy</button></div>
+            <div class="cmd"><code id="wincmd">powershell -ExecutionPolicy Bypass -Command &quot;irm https://linkdownloader.github.io/install.ps1 | iex&quot;</code><button class="ghost sm copy" type="button" data-for="wincmd">Copy</button></div>
           </li>
           <li>A setup window opens. Type <code>Y</code> if it offers to install missing tools, then press Enter to close it.</li>
           <li>Open <b>Link Downloader</b> from your Desktop or Start Menu.</li>
@@ -181,11 +181,16 @@ details.alt p{font-size:14px;margin:6px 0 0}
       <div class="os" id="os-mac">
         <div class="hd"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.2zM14 5.2c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.3-.5 3-1.3z"/></svg><h3>Mac</h3><span class="tag" hidden>Your system</span></div>
         <ol>
-          <li>Download the zip. Safari unzips it for you.</li>
-          <li><b>Right-click</b> <code>Install.command</code> → <b>Open</b> → <b>Open</b>. Type <code>y</code> to install missing tools.</li>
-          <li>Open <b>Link Downloader</b> from Applications (right-click → Open the first time).</li>
+          <li>Open <b>Terminal</b>: press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <b>Terminal</b>, press <b>Return</b>.</li>
+          <li>Copy this line, paste it in Terminal, press <b>Return</b>:
+            <div class="cmd"><code id="maccmd">/bin/bash -c &quot;$(curl -fsSL https://linkdownloader.github.io/install.sh)&quot;</code><button class="ghost sm copy" type="button" data-for="maccmd">Copy</button></div>
+          </li>
+          <li>Type <code>y</code> if it offers to install missing tools. If Homebrew asks for your Mac password, type it (nothing shows while you type) and press Return.</li>
+          <li>Open <b>Link Downloader</b> from Launchpad, Spotlight or your Applications folder.</li>
         </ol>
-        <a class="btn" href="LinkDownloader-Mac.zip" download>Download for Mac</a>
+        <details class="alt"><summary>Prefer to download the zip?</summary>
+          <p>Download <a href="LinkDownloader-Mac.zip" download>LinkDownloader-Mac.zip</a> and unzip it. <b>Right-click</b> <code>Install.command</code> → <b>Open</b> → <b>Open</b> (a plain double-click is blocked because this free app has no paid Apple certificate).</p>
+        </details>
       </div>
     </div>
   </div>
@@ -229,7 +234,7 @@ details.alt p{font-size:14px;margin:6px 0 0}
       <details open><summary>Is it really free?</summary><p>Yes. No ads, no trial, no account, no daily limit. It is a small open-source app built on free tools.</p></details>
       <details><summary>Is it safe to install?</summary><p>The app is plain-text scripts you can read before running. The tools it uses come from their official sources through winget on Windows or Homebrew on Mac, which check every file before installing.</p></details>
       <details><summary>Windows says it blocked the installer.</summary><p>Smart App Control blocks scripts from downloaded zip files, because this free app has no paid code-signing certificate. Use the one-line install instead (Win + R): it downloads the app straight from this site, and Smart App Control stays on.</p></details>
-      <details><summary>macOS warned me about the files.</summary><p>This free app has no paid code-signing certificate. On Mac, right-click the file and choose Open, then Open again.</p></details>
+      <details><summary>macOS says the app can't be opened.</summary><p>That happens with the zip, because this free app has no paid Apple certificate. Use the one-line Terminal install instead: it downloads the app straight from this site and macOS doesn't block it.</p></details>
       <details><summary>A download failed. What now?</summary><p>Press Update downloader in the app and try again. Sites change often and yt-dlp updates quickly. Private or login-only posts cannot be downloaded.</p></details>
       <details><summary>The video plays with sound but a black screen.</summary><p>The highest-quality YouTube videos use the AV1 format. Play the file in VLC, or on Windows install the free AV1 Video Extension from the Microsoft Store.</p></details>
       <details><summary>Can I see the code?</summary><p>Yes. Link Downloader is open source under the MIT license.</p></details>
@@ -243,7 +248,7 @@ details.alt p{font-size:14px;margin:6px 0 0}
   <div class="wrap">
     <h2>Ready when you are</h2>
     <p class="sub">Install the app once and save videos whenever you like.</p>
-    <div class="row"><a class="btn" href="#os-win">Install on Windows</a><a class="ghost" href="LinkDownloader-Mac.zip" download>Download for Mac</a><a class="ghost src" href="#" hidden>View the source code</a></div>
+    <div class="row"><a class="btn" href="#os-win">Install on Windows</a><a class="ghost" href="#os-mac">Install on Mac</a><a class="ghost src" href="#" hidden>View the source code</a></div>
   </div>
 </section>
 
@@ -260,16 +265,15 @@ details.alt p{font-size:14px;margin:6px 0 0}
   if (mine) { const el = document.getElementById(mine); el.classList.add('mine'); el.querySelector('.tag').hidden = false; }
   if (isMac) {
     const a = document.querySelector('.dl-mine'), b = document.querySelector('.dl-other');
-    a.href = 'LinkDownloader-Mac.zip'; a.setAttribute('download', ''); a.querySelector('span').textContent = 'Download for Mac';
+    a.href = '#os-mac'; a.querySelector('span').textContent = 'Install on Mac';
     b.href = '#os-win'; b.removeAttribute('download'); b.textContent = 'Install on Windows';
   }
-  const copy = document.getElementById('copycmd');
-  copy.addEventListener('click', async () => {
-    const text = document.getElementById('wincmd').textContent;
-    try { await navigator.clipboard.writeText(text); }
-    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('wincmd')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
-    copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 2000);
-  });
+  document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+    const code = document.getElementById(btn.dataset.for);
+    try { await navigator.clipboard.writeText(code.textContent); }
+    catch { const r = document.createRange(); r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+    btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+  }));
   const gh = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
   if (gh) {
     const repo = location.pathname.split('/').filter(Boolean)[0] || (gh[1] + '.github.io');

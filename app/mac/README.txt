@@ -4,15 +4,21 @@ LINK DOWNLOADER - free video downloader for macOS 11 and newer
 Paste a YouTube, Instagram, TikTok, Facebook or Pinterest link and save it
 as a video (MP4) or audio (MP3). Everything runs on your own Mac.
 
-SETUP
-1. Double-click LinkDownloader-Mac.zip to unzip it (Safari may already have).
-2. In the LinkDownloader folder, RIGHT-CLICK Install.command and choose Open,
-   then Open again. (A plain double-click shows "cannot be opened because the
-   developer cannot be verified": this free app has no paid Apple certificate.)
-3. If it asks, type y to install Python, yt-dlp and FFmpeg with Homebrew.
-   No Homebrew yet? It opens https://brew.sh so you can install it first.
-4. Open "Link Downloader" from your Applications folder, Launchpad or Spotlight.
-   The first time, right-click it and choose Open.
+SETUP (easiest)
+Open Terminal (Command + Space, type Terminal, Return), paste this line and
+press Return:
+
+  /bin/bash -c "$(curl -fsSL https://linkdownloader.github.io/install.sh)"
+
+Type y if it offers to install missing tools. Then open "Link Downloader"
+from Launchpad, Spotlight or your Applications folder.
+
+SETUP FROM THIS ZIP
+1. In the LinkDownloader folder, RIGHT-CLICK Install.command and choose Open,
+   then Open again. (A plain double-click is blocked: this free app has no
+   paid Apple certificate.)
+2. If it asks, type y to install Homebrew, Python, yt-dlp and FFmpeg.
+3. Open "Link Downloader" from your Applications folder, Launchpad or Spotlight.
 
 USING IT
 - Paste a link, choose Video (MP4) or Audio only (MP3), press Download.

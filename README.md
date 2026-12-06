@@ -31,6 +31,16 @@ Or install from the zip:
 The Unblock step is needed because Windows Smart App Control blocks unsigned scripts that carry the "downloaded from the internet" mark. Unblocking removes that mark from this one file; Smart App Control stays on.
 
 ### macOS 11 and newer
+Open **Terminal**, paste this line and press **Return**:
+
+```
+/bin/bash -c "$(curl -fsSL https://linkdownloader.github.io/install.sh)"
+```
+
+It runs [`docs/install.sh`](docs/install.sh), which downloads the Mac zip and runs its `Install.command`. It offers to install Homebrew, Python, yt-dlp and FFmpeg if they are missing. Then open **Link Downloader** from Launchpad or Applications.
+
+Or install from the zip:
+
 1. Download [`LinkDownloader-Mac.zip`](docs/LinkDownloader-Mac.zip) and unzip it.
 2. **Right-click** `Install.command` → **Open** → **Open**. If Python, yt-dlp or FFmpeg are missing, it asks before installing them with [Homebrew](https://brew.sh).
 3. Open **Link Downloader** from `~/Applications` (right-click → Open the first time).

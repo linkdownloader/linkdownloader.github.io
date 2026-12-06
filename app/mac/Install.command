@@ -19,13 +19,26 @@ BREW=""
 for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
   if [ -x "$b" ]; then BREW="$b"; break; fi
 done
+find_brew() {
+  BREW=""
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$b" ]; then BREW="$b"; return; fi
+  done
+}
 if [ -z "$BREW" ]; then
-  echo "Link Downloader needs Homebrew (free, from https://brew.sh) to install"
-  echo "Python, yt-dlp and FFmpeg."
-  read -r -p "Open brew.sh now? (y/n) " a
-  if [[ "$a" =~ ^[Yy] ]]; then open "https://brew.sh"; fi
-  echo "Install Homebrew, then double-click Install.command again."
-  pause_exit 1
+  echo "Link Downloader needs Homebrew, the free standard Mac package installer"
+  echo "(https://brew.sh), to install Python, yt-dlp and FFmpeg."
+  read -r -p "Install Homebrew now with its official installer? (y/n) " a
+  if [[ "$a" =~ ^[Yy] ]]; then
+    echo "Homebrew will ask for your Mac password (typing shows nothing; that's normal)."
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || true
+    find_brew
+  fi
+  if [ -z "$BREW" ]; then
+    echo "Homebrew isn't installed, so Link Downloader can't be set up yet."
+    echo "Install it from https://brew.sh, then run this installer again."
+    pause_exit 1
+  fi
 fi
 eval "$("$BREW" shellenv)"
 
@@ -41,7 +54,7 @@ if [ ${#missing[@]} -gt 0 ]; then
   if [[ "$a" =~ ^[Yy] ]]; then
     "$BREW" install "${missing[@]}" || { echo "Homebrew could not install them."; pause_exit 1; }
   else
-    echo "Downloads won't work until they're installed. Run Install.command again to retry."
+    echo "Downloads won't work until they're installed. Run the installer again to retry (see https://linkdownloader.github.io)."
   fi
 fi
 
@@ -84,7 +97,7 @@ if ! ping_app; then
   for _ in $(seq 1 40); do ping_app && break; sleep 0.25; done
 fi
 if ! ping_app; then
-  osascript -e 'display alert "Link Downloader could not start" message "Run Install.command again to install Python, yt-dlp and FFmpeg."'
+  osascript -e 'display alert "Link Downloader could not start" message "Run the installer from linkdownloader.github.io again to install Python, yt-dlp and FFmpeg."'
   exit 1
 fi
 for b in "Google Chrome" "Microsoft Edge" "Brave Browser" "Chromium"; do
